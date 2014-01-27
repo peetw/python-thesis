@@ -1,17 +1,20 @@
+import os
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import itertools
 
 # Data filenames
-FILE_FORCE_DATA = '/home/peet/workspace/thesis/input/F-vs-U.csv'
-FILE_PHYS_DATA = '/home/peet/workspace/thesis/input/specimen-properties.csv'
-FILE_AP_DATA = '/home/peet/workspace/thesis/input/specimen-Ap.csv'
-FILE_AL_DATA = '/home/peet/workspace/thesis/input/specimen-Al.csv'
-FILE_AS_DATA = '/home/peet/workspace/thesis/input/specimen-As.csv'
-FILE_W_DATA = '/home/peet/workspace/thesis/input/specimen-W.csv'
-FILE_AP_H_DATA = '/home/peet/workspace/thesis/input/Ap-vs-H.csv'
-FILE_W_H_DATA = '/home/peet/workspace/thesis/input/W-vs-H.csv'
+full_path = os.path.realpath(__file__)
+base_dir = os.path.dirname((os.path.dirname(full_path)))
+FILE_FORCE_DATA = os.path.join(base_dir, 'input', 'F-vs-U.csv')
+FILE_PHYS_DATA = os.path.join(base_dir, 'input', 'specimen-properties.csv')
+FILE_AP_DATA = os.path.join(base_dir, 'input', 'specimen-Ap.csv')
+FILE_AL_DATA = os.path.join(base_dir, 'input', 'specimen-Al.csv')
+FILE_AS_DATA = os.path.join(base_dir, 'input', 'specimen-As.csv')
+FILE_W_DATA = os.path.join(base_dir, 'input', 'specimen-W.csv')
+FILE_AP_H_DATA = os.path.join(base_dir, 'input', 'Ap-vs-H.csv')
+FILE_W_H_DATA = os.path.join(base_dir, 'input', 'W-vs-H.csv')
 
 # Read in data and store in pandas DataFrames
 phys_prop = pd.read_csv(FILE_PHYS_DATA, skiprows=(1,7,16), header=0, index_col=['Species','Specimen'])
